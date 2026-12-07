@@ -78,7 +78,7 @@ export function SpotlightDrawCard({
             Locked Pool
           </span>
           <span className="font-mono text-headline-md text-accent tabular-nums">
-            {formatUsd(draw.prizePoolUsd)}
+            {formatUsd(draw.prizePoolInr)}
           </span>
         </div>
         <div className="flex items-center gap-2">

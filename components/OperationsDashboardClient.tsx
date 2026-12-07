@@ -96,7 +96,7 @@ export function OperationsDashboardClient({
   async function handleCreateDraw(payload: {
     title: string;
     regionCode: string;
-    prizePoolUsd: number;
+    prizePoolInr: number;
     scheduledAt: string;
   }): Promise<boolean> {
     const ok = await runOperation("create_draw", {

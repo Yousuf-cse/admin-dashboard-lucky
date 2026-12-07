@@ -1,11 +1,11 @@
 export { cn } from "cn";
 
-const usdFormatter = new Intl.NumberFormat("en-US", {
+const inrFormatter = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "USD",
   maximumFractionDigits: 0,
 });
 
-export function formatUsd(amount: number): string {
-  return usdFormatter.format(amount);
+export function formatINR(amount: number): string {
+  return inrFormatter.format(amount);
 }

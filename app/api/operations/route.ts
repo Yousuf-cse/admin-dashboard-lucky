@@ -13,7 +13,7 @@ const operationsPayloadSchema = z.discriminatedUnion("type", [
     type: z.literal("create_draw"),
     title: z.string(),
     regionCode: z.string().optional().default("IN"),
-    prizePoolUsd: z.coerce.number(),
+    prizePoolInr: z.coerce.number(),
     scheduledAt: z.string().optional().default(""),
   }),
   z.object({
@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
       const result = createDrawCycle(session, {
         title: payload.title,
         regionCode: payload.regionCode,
-        prizePoolUsd: payload.prizePoolUsd,
+        prizePoolInr: payload.prizePoolInr,
         scheduledAt: payload.scheduledAt,
       });
       if (!result.ok) {

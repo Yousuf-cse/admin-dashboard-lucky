@@ -69,7 +69,7 @@ export function PayoutAuditsTable({
                   {payout.method} · {payout.requestedAt}
                 </td>
                 <td className="py-3 px-3 text-right font-mono text-accent tabular-nums whitespace-nowrap">
-                  {formatUsd(payout.amountUsd)}
+                  {formatUsd(payout.amountInr)}
                 </td>
                 <td className="py-3 px-3 whitespace-nowrap">
                   <PayoutStatusBadge status={payout.status} />

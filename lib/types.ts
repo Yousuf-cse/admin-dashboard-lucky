@@ -22,7 +22,7 @@ export interface DrawCycle {
   cycleNumber: number;
   title: string;
   regionCode: string;
-  prizePoolUsd: number;
+  prizePoolInr: number;
   ticketCount: number;
   scheduledAt: string;
   status: DrawStatus;
@@ -37,7 +37,7 @@ export interface PayoutAudit {
   cycleNumber: number;
   winnerHandle: string;
   regionCode: string;
-  amountUsd: number;
+  amountInr: number;
   method: string;
   requestedAt: string;
   status: PayoutAuditStatus;
@@ -57,13 +57,36 @@ export interface AuditLogEntry {
 export interface OperationsSnapshot {
   operator: AdminSession;
   metrics: {
-    activePoolUsd: number;
+    activePoolInr: number;
     liveCyclesCount: number;
     pendingPayoutsCount: number;
-    pendingPayoutsUsd: number;
+    pendingPayoutsInr: number;
     auditPassRate: string;
   };
   draws: DrawCycle[];
   payouts: PayoutAudit[];
   auditLogs: AuditLogEntry[];
 }
+
+export type LoginCredentials = {
+  userId: string;
+  password: string;
+  role: AdminRole;
+  keepActive: boolean;
+};
+
+export type LoginResponse = {
+  admin: AdminProfile;
+};
+
+export type ApiResponse<T> = {
+  success: boolean;
+  message?: string;
+  data?: T;
+};
+
+export type AuthResult<T> = {
+  success: boolean;
+  data?: T;
+  message?: string;
+};

@@ -67,7 +67,7 @@ export function DrawCyclesTable({
                   {draw.regionCode}
                 </td>
                 <td className="py-3 px-3 text-right font-mono text-on-surface tabular-nums whitespace-nowrap">
-                  {formatUsd(draw.prizePoolUsd)}
+                  {formatUsd(draw.prizePoolInr)}
                 </td>
                 <td className="py-3 px-3 text-right font-mono text-on-surface-variant tabular-nums">
                   {draw.ticketCount.toLocaleString()}

@@ -16,7 +16,7 @@ export function KpiMetricsGrid({ metrics, operator }: KpiMetricsGridProps) {
           <Wallet className="size-5 text-accent" aria-hidden="true" />
         </div>
         <div className="font-mono text-display-lg-mobile text-accent tabular-nums">
-          {formatUsd(metrics.activePoolUsd)}
+          {formatUsd(metrics.activePoolInr)}
         </div>
         <span className="font-body text-label-md text-on-surface-variant">
           Across scheduled and live cycles
@@ -46,7 +46,7 @@ export function KpiMetricsGrid({ metrics, operator }: KpiMetricsGridProps) {
         <div className="font-mono text-display-lg-mobile text-on-surface tabular-nums">
           {metrics.pendingPayoutsCount}{" "}
           <span className="text-body-lg text-accent">
-            ({formatUsd(metrics.pendingPayoutsUsd)})
+            ({formatUsd(metrics.pendingPayoutsInr)})
           </span>
         </div>
         <span className="font-body text-label-md text-on-surface-variant">

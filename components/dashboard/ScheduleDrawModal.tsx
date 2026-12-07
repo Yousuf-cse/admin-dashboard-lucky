@@ -11,7 +11,7 @@ interface ScheduleDrawModalProps {
   onCreateDraw: (payload: {
     title: string;
     regionCode: string;
-    prizePoolUsd: number;
+    prizePoolInr: number;
     scheduledAt: string;
   }) => Promise<boolean>;
 }
@@ -36,7 +36,7 @@ export function ScheduleDrawModal({
     const ok = await onCreateDraw({
       title,
       regionCode,
-      prizePoolUsd: Number(poolUsd),
+      prizePoolInr: Number(poolUsd),
       scheduledAt,
     });
     setCreating(false);
