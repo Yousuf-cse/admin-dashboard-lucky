@@ -1,0 +1,96 @@
+"use client";
+
+import Image, { type StaticImageData } from "next/image";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+
+export const CASINO_HERO_EMBLEM_URL =
+  "https://lh3.googleusercontent.com/aida/ALJJyrBXb2hbtygru41yTMfqUHgTEmF0XrefkAscLMPxzCFr194m4F5uGEms6po7k1wdauvOPvuZKlFCaatnvE2CRK0cEZtL_33t6AizjD_Og2Fc7Dx3Ghtqm55kTW_ArrqDpzwd1MSB-wo_ZffussjbAy5YJCAOA5TbhdsJzuorvq0MeOQRT8zvdzxv-Te-igXbBterM_PmKfVyBKLlWDwgSJaSULEilGzVxwdPhC-IMiT739vjjMX7DWMnefNyaA";
+
+export const CASINO_TROPHY_JACKPOT_URL =
+  "https://lh3.googleusercontent.com/aida/ALJJyrAapo5wzha8_ij6lQxSnZkGuep-uNEKo1O0FyoEbExq47qZ6nHMqCCt3hTKTfFRuJ4i0Ag0FjkTSU2wjMiAXHksUwVFgqvvvdJaS_vM8B5ZB1JUa6u2VBADpyw58jURBUh6KfiwvrhUGIRhHZXffwZo9tYvkIEc1FZ1G713P06deh_lWUIBSBysVmsFLfFCrKPo12W7no0eNR19yau-mFTEwDJbgIZDTcrH4LeC5v6ZYYmGHw6gHLfXrhHmxHPdfg";
+
+interface CasinoAssetImageProps {
+  src: string | StaticImageData;
+  alt: string;
+  className?: string;
+  variant?: "wheel" | "jackpot";
+  decorative?: boolean;
+}
+
+export function CasinoAssetImage({
+  src,
+  alt,
+  className,
+  variant = "wheel",
+  decorative = false,
+}: CasinoAssetImageProps) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div
+        role={decorative ? undefined : "img"}
+        aria-label={decorative ? undefined : alt}
+        aria-hidden={decorative ? true : undefined}
+        className={cn(
+          "flex flex-col items-center justify-center bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-lowest border border-gold-border/40 text-accent",
+          className,
+        )}
+      >
+        <svg
+          width="48"
+          height="48"
+          viewBox="0 0 48 48"
+          fill="none"
+          aria-hidden="true"
+          className="opacity-85"
+        >
+          {variant === "wheel" ? (
+            <>
+              <circle cx="24" cy="24" r="18" stroke="#FACC15" strokeWidth="2" />
+              <circle
+                cx="24"
+                cy="24"
+                r="11"
+                stroke="#4ADE80"
+                strokeWidth="1.75"
+              />
+              <path
+                d="M24 6V42M6 24H42M11.3 11.3L36.7 36.7M36.7 11.3L11.3 36.7"
+                stroke="#FACC15"
+                strokeOpacity="0.65"
+                strokeWidth="1.4"
+              />
+              <circle cx="24" cy="24" r="4" fill="#FACC15" />
+            </>
+          ) : (
+            <>
+              <path
+                d="M24 6L29.5 17.5L42 19.3L33 28.1L35.1 40.5L24 34.6L12.9 40.5L15 28.1L6 19.3L18.5 17.5L24 6Z"
+                stroke="#FACC15"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <circle cx="24" cy="24" r="5" fill="#4ADE80" fillOpacity="0.85" />
+            </>
+          )}
+        </svg>
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={640}
+      height={480}
+      unoptimized
+      referrerPolicy="no-referrer"
+      aria-hidden={decorative ? true : undefined}
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
+}

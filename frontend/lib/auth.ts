@@ -1,0 +1,159 @@
+import type {
+  AdminProfile,
+  ApiResponse,
+  AuthResult,
+  LoginCredentials,
+  LoginResponse,
+} from "./types";
+
+const RAW_API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_BASE_URL = RAW_API_BASE_URL
+  ? RAW_API_BASE_URL.replace(/\/+$/, "")
+  : undefined;
+
+class AuthApiError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "AuthApiError";
+  }
+}
+
+async function authRequest<T>(
+  endpoint: string,
+  options: RequestInit = {},
+): Promise<{ data: T; message: string | undefined }> {
+  if (!API_BASE_URL) {
+    throw new AuthApiError("Authentication service URL is not configured.");
+  }
+
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...options,
+    credentials: "include",
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+  const result = (await response
+    .json()
+    .catch(() => null)) as ApiResponse<T> | null;
+
+  if (!response.ok || !result?.success) {
+    throw new AuthApiError(
+      result?.message || "Something went wrong. Please try again.",
+    );
+  }
+
+  return {
+    data: result.data as T,
+    message: result.message,
+  };
+}
+
+export async function loginAdmin(
+  credentials: LoginCredentials,
+): Promise<AuthResult<LoginResponse>> {
+  try {
+    const { data, message } = await authRequest<LoginResponse>(
+      "/api/auth/login",
+      {
+        method: "POST",
+        body: JSON.stringify(credentials),
+      },
+    );
+
+    return {
+      success: true,
+      data,
+      ...(message ? { message } : {}),
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Login failed.",
+    };
+  }
+}
+
+export async function getCurrentAdmin(): Promise<AdminProfile | null> {
+  try {
+    const { data } = await authRequest<{ admin: AdminProfile }>(
+      "/api/auth/me",
+      {
+        method: "GET",
+      },
+    );
+
+    return data.admin;
+  } catch {
+    return null;
+  }
+}
+
+export async function logoutAdmin(): Promise<AuthResult<null>> {
+  try {
+    const { message } = await authRequest<null>("/api/auth/logout", {
+      method: "POST",
+    });
+
+    return {
+      success: true,
+      ...(message ? { message } : {}),
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Logout failed.",
+    };
+  }
+}
+
+export async function requestPasswordReset(
+  userId: string,
+  recoveryReason = "",
+): Promise<AuthResult<null>> {
+  try {
+    const { message } = await authRequest<null>("/api/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify({ userId, recoveryReason }),
+    });
+
+    return {
+      success: true,
+      ...(message ? { message } : {}),
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Password reset request failed.",
+    };
+  }
+}
+
+export async function completePasswordReset(
+  token: string,
+  newPassword: string,
+): Promise<AuthResult<null>> {
+  try {
+    const { message } = await authRequest<null>("/api/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({ token, newPassword }),
+    });
+
+    return {
+      success: true,
+      ...(message ? { message } : {}),
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Password reset failed.",
+    };
+  }
+}
